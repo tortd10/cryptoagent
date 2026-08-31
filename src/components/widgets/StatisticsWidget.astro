@@ -1,0 +1,69 @@
+---
+import DashboardWidget from "../dashboard/DashboardWidget.astro";
+---
+
+<DashboardWidget
+  id="statistics"
+  title="Estadísticas"
+  description="Evolución del balance"
+  x={6}
+  y={0}
+  w={6}
+  h={3}
+  minW={4}
+  minH={3}
+>
+  <div class="flex h-full min-h-[260px] flex-col">
+    <div class="mb-4 flex items-center justify-between">
+      <div>
+        <p class="text-xs text-zinc-500">Beneficio</p>
+        <p class="text-xl font-semibold text-white">
+          +124,50 €
+        </p>
+      </div>
+
+      <div class="flex gap-1 rounded-lg bg-zinc-900 p-1">
+        <button class="rounded-md bg-zinc-800 px-2 py-1 text-xs text-white">
+          7D
+        </button>
+
+        <button class="px-2 py-1 text-xs text-zinc-500">
+          30D
+        </button>
+
+        <button class="px-2 py-1 text-xs text-zinc-500">
+          3M
+        </button>
+
+        <button class="px-2 py-1 text-xs text-zinc-500">
+          1Y
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex-1">
+      <svg
+        viewBox="0 0 800 250"
+        preserveAspectRatio="none"
+        class="h-full w-full"
+      >
+        <polyline
+          points="0,210 80,190 160,200 240,150 320,165 400,110 480,125 560,80 640,100 720,55 800,70"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          class="text-emerald-400"
+        />
+
+        <line
+          x1="0"
+          y1="220"
+          x2="800"
+          y2="220"
+          stroke="currentColor"
+          class="text-zinc-800"
+        />
+      </svg>
+    </div>
+  </div>
+</DashboardWidget>

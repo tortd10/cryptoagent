@@ -1,0 +1,18 @@
+.grid-stack {
+  width: 100%;
+}
+
+.grid-stack-item-content {
+  inset: 0 !important;
+  margin: 0 !important;
+}
+
+.grid-stack-item {
+  transition: none;
+}
+
+.grid-stack-placeholder > .placeholder-content {
+  background: rgb(39 39 42 / 0.4);
+  border: 1px dashed rgb(82 82 91);
+  border-radius: 0.75rem;
+}

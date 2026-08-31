@@ -1,0 +1,74 @@
+---
+import DashboardWidget from "../dashboard/DashboardWidget.astro";
+
+const bets = [
+  {
+    event: "Real Madrid",
+    result: "win",
+    profit: "+42,00 €",
+  },
+  {
+    event: "Barcelona",
+    result: "win",
+    profit: "+28,50 €",
+  },
+  {
+    event: "Liverpool",
+    result: "loss",
+    profit: "-20,00 €",
+  },
+  {
+    event: "Arsenal",
+    result: "pending",
+    profit: "35,00 €",
+  },
+];
+---
+
+<DashboardWidget
+  id="bets"
+  title="Apuestas"
+  description="Actividad reciente"
+  x={6}
+  y={3}
+  w={6}
+  h={4}
+  minW={4}
+  minH={3}
+>
+  <div class="flex flex-col divide-y divide-zinc-800">
+    {bets.map((bet) => (
+      <div class="flex items-center justify-between py-3 first:pt-0 last:pb-0">
+        <div class="flex items-center gap-3">
+          <span
+            class:list={[
+              "flex h-7 w-7 items-center justify-center rounded-full text-xs",
+              bet.result === "win" && "bg-emerald-500/10 text-emerald-400",
+              bet.result === "loss" && "bg-red-500/10 text-red-400",
+              bet.result === "pending" && "bg-yellow-500/10 text-yellow-400",
+            ]}
+          >
+            {bet.result === "win" && "✓"}
+            {bet.result === "loss" && "×"}
+            {bet.result === "pending" && "…"}
+          </span>
+
+          <span class="text-sm text-white">
+            {bet.event}
+          </span>
+        </div>
+
+        <span
+          class:list={[
+            "text-sm font-medium",
+            bet.result === "win" && "text-emerald-400",
+            bet.result === "loss" && "text-red-400",
+            bet.result === "pending" && "text-zinc-300",
+          ]}
+        >
+          {bet.profit}
+        </span>
+      </div>
+    ))}
+  </div>
+</DashboardWidget>

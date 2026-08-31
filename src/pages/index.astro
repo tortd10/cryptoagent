@@ -1,0 +1,59 @@
+---
+import Sidebar from "../components/layout/Sidebar.astro";
+import Header from "../components/layout/Header.astro";
+
+import BalanceWidget from "../components/widgets/BalanceWidget.astro";
+import AgentsWidget from "../components/widgets/AgentsWidget.astro";
+import StatisticsWidget from "../components/widgets/StatisticsWidget.astro";
+import ProposalsWidget from "../components/widgets/ProposalsWidget.astro";
+import BetsWidget from "../components/widgets/BetsWidget.astro";
+
+import "../styles/dashboard.css";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>CryptoAgent Dashboard</title>
+  </head>
+
+  <body class="m-0 bg-black text-white">
+    <div class="flex h-screen overflow-hidden">
+
+      <Sidebar />
+
+      <main class="flex min-w-0 flex-1 flex-col">
+
+        <Header />
+
+        <div class="flex-1 overflow-auto p-6">
+
+          <div id="dashboard-grid" class="grid-stack">
+
+            <BalanceWidget />
+
+            <AgentsWidget />
+
+            <StatisticsWidget />
+
+            <ProposalsWidget />
+
+            <BetsWidget />
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+    <script>
+      import "../scripts/dashboard.js";
+    </script>
+
+  </body>
+</html>
